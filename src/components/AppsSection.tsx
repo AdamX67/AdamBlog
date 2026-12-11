@@ -1,15 +1,13 @@
-import {ArrowUpRight, Bug, Check, Copy, Maximize2} from 'lucide-react';
+import {ArrowUpRight, Check, Copy, Maximize2} from 'lucide-react';
 import {useState} from 'react';
 import {type AppShowcaseItem, MY_APPS} from '../data/siteData';
-import {type BugAppTarget} from '../types/bugs';
 import {ResilientImage} from './ResilientImage';
 
 interface AppsSectionProps {
   onSelectApp: (app: AppShowcaseItem) => void;
-  onReportAppBug: (target: BugAppTarget) => void;
 }
 
-export function AppsSection({onSelectApp, onReportAppBug}: AppsSectionProps) {
+export function AppsSection({onSelectApp}: AppsSectionProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopyUrl = async (app: AppShowcaseItem) => {
@@ -47,8 +45,6 @@ export function AppsSection({onSelectApp, onReportAppBug}: AppsSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {MY_APPS.map((app) => {
             const isCopied = copiedId === app.id;
-            const bugTarget: BugAppTarget =
-              app.name === 'Castale' ? 'Castale' : 'Snakebyte';
             return (
               <article
                 key={app.id}
@@ -141,16 +137,6 @@ export function AppsSection({onSelectApp, onReportAppBug}: AppsSectionProps) {
                           <span>Copy URL</span>
                         </>
                       )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onReportAppBug(bugTarget)}
-                      aria-label={`Report a bug in ${app.name}`}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#F4F4F5] rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7]/60 dark:hover:bg-[#27272A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:focus-visible:outline-[#60A5FA]"
-                    >
-                      <Bug className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Report bug</span>
                     </button>
                   </div>
                 </div>

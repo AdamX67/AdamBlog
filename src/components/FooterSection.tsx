@@ -6,14 +6,12 @@ import {ThemeToggle} from './ThemeToggle';
 
 interface FooterSectionProps {
   onBackToTop: () => void;
-  onOpenBugReport: () => void;
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
 }
 
 export function FooterSection({
   onBackToTop,
-  onOpenBugReport,
   theme,
   onThemeChange,
 }: FooterSectionProps) {
@@ -34,7 +32,7 @@ export function FooterSection({
       id="say-hi"
       className="border-t border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#0A0A0B] transition-colors duration-150"
     >
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 pt-16 pb-24 sm:py-20">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 py-16 sm:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-[#E4E4E7] dark:border-[#27272A]">
           <div className="space-y-3">
             <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
@@ -100,14 +98,6 @@ export function FooterSection({
                 {app.name}
               </a>
             ))}
-
-            <button
-              type="button"
-              onClick={onOpenBugReport}
-              className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#111111] dark:hover:text-[#F4F4F5] underline-offset-4 hover:underline decoration-[#2563EB] dark:decoration-[#60A5FA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] dark:focus-visible:outline-[#60A5FA] rounded-sm"
-            >
-              Report a bug
-            </button>
 
             <button
               type="button"
