@@ -1,0 +1,8 @@
+{
+  "name": "Adam — Vibe Coder",
+  "description": "Personal website of Adam, a vibe coder building clean minimal web apps including Castale and Snakebyte.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
