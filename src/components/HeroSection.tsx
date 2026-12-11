@@ -53,7 +53,7 @@ export function HeroSection({
             <div className="space-y-5">
               <h1
                 key={activeAngle.id}
-                className="font-display text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#111111] dark:text-[#F4F4F5] [text-wrap:balance]"
+                className="font-display text-[clamp(2.6rem,5.2vw,4.35rem)] font-bold leading-[1.1] tracking-[-0.01em] text-[#111111] dark:text-[#F4F4F5] [text-wrap:balance]"
               >
                 {activeAngle.statement}
               </h1>
