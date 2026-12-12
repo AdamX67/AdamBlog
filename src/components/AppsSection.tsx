@@ -1,4 +1,4 @@
-import {ArrowUpRight, Check, Copy, Maximize2} from 'lucide-react';
+import {ArrowUpRight, Check, Copy, Maximize2, TriangleAlert} from 'lucide-react';
 import {useState} from 'react';
 import {type AppShowcaseItem, MY_APPS} from '../data/siteData';
 import {ResilientImage} from './ResilientImage';
@@ -28,7 +28,7 @@ export function AppsSection({onSelectApp}: AppsSectionProps) {
       className="border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111113] py-20 sm:py-28 transition-colors duration-150"
     >
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8">
           <div>
             <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
               Live on the web
@@ -39,6 +39,16 @@ export function AppsSection({onSelectApp}: AppsSectionProps) {
           </div>
           <p className="text-sm sm:text-[15px] leading-relaxed text-[#52525B] dark:text-[#A1A1AA] max-w-[44ch]">
             Things I&apos;ve vibe-coded and put online. Open either link directly in your browser.
+          </p>
+        </div>
+
+        <div
+          role="note"
+          className="mb-8 flex items-center gap-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/80 dark:bg-red-950/35 px-4 py-3 text-red-700 dark:text-red-400"
+        >
+          <TriangleAlert className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <p className="text-sm sm:text-base font-bold">
+            Warning: Don&apos;t copy my games.
           </p>
         </div>
 
